@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelimelerin Gizli Gücü</title>
+<style>
+:root{--pink:#ec5f95;--pink2:#ffe4ef;--purple:#8a63d2;--purple2:#efe7ff;--teal:#1fb0aa;--teal2:#dcf6f4;--yellow:#ffc93c;--yellow2:#fff6d8;--ink:#3e3350;--soft:#83789a;--line:#ece1f3;--ok:#22a77f;--ok2:#ddf6ec;--no:#e46a86}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Nunito","Segoe UI","Trebuchet MS",system-ui,sans-serif;color:var(--ink);font-size:20px;background:#faf6ff;background-image:radial-gradient(circle at 8% 12%,#ffe4ef 0,transparent 36%),radial-gradient(circle at 92% 88%,#dcf6f4 0,transparent 38%),radial-gradient(circle at 88% 6%,#fff6d8 0,transparent 30%),radial-gradient(circle at 10% 90%,#efe7ff 0,transparent 34%);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hide{display:none!important}
+/* üst bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:8px 18px;background:rgba(255,255,255,.94);border-bottom:3px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:21px;color:var(--purple);white-space:nowrap}
+.logo svg{width:42px;height:42px}
+.board{flex:1;display:flex;gap:10px;justify-content:center}
+.team{display:flex;align-items:center;gap:10px;border-radius:18px;padding:6px 16px 6px 8px;border:3px solid transparent;background:#fff;transition:transform .2s,box-shadow .2s;min-width:180px}
+.team i{width:34px;height:34px;border-radius:12px;display:block;flex:none}
+.team span{font-weight:800;font-size:17px;line-height:1.1}
+.team b{font-size:26px;font-weight:900;margin-left:auto}
+.team.on{transform:translateY(-2px) scale(1.04)}
+.team.t0 i{background:var(--pink)}.team.t1 i{background:var(--purple)}.team.t2 i{background:var(--teal)}
+.team.t0.on{border-color:var(--pink);box-shadow:0 0 0 5px #ffd2e3}.team.t1.on{border-color:var(--purple);box-shadow:0 0 0 5px #e2d6fb}.team.t2.on{border-color:var(--teal);box-shadow:0 0 0 5px #c6eeeb}
+.team b.bump{animation:bump .6s}
+@keyframes bump{40%{transform:scale(1.45)}}
+.ib{height:46px;min-width:46px;border-radius:14px;border:3px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-weight:800;font-size:16px}
+.ib svg{width:22px;height:22px}
+main{max-width:1240px;margin:0 auto;padding:16px 22px 40px}
+.card{background:#fff;border:3px solid var(--line);border-radius:30px;padding:20px 24px;box-shadow:0 10px 0 #efe3f4}
+.fadein{animation:fi .45s both}
+@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{border:none;border-radius:22px;padding:15px 30px;font-weight:900;font-size:23px;background:var(--purple);color:#fff;box-shadow:0 6px 0 #6a49ad}
+.btn.pink{background:var(--pink);box-shadow:0 6px 0 #c4407a}
+.btn.teal{background:var(--teal);box-shadow:0 6px 0 #158a85}
+.btn.ghost{background:#fff;color:var(--ink);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-size:19px;padding:12px 20px}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.btn.ready{animation:glow 1.6s infinite}@keyframes glow{50%{box-shadow:0 6px 0 #158a85,0 0 0 9px rgba(31,176,170,.25)}}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:16px}
+/* giriş */
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center;min-height:calc(100vh - 120px)}
+.intro h1{margin:0;font-size:clamp(46px,6vw,80px);line-height:1;font-weight:900;color:var(--purple);letter-spacing:-.02em}
+.intro h1 span{color:var(--pink)}
+.intro p{font-size:clamp(21px,2.3vw,27px);line-height:1.45;margin:14px 0 22px}
+.tsetup{display:grid;gap:10px;margin-bottom:22px}
+.tsetup div{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:900;background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 14px}
+.tsetup i{width:30px;height:30px;border-radius:10px}
+@media(max-width:900px){.intro{grid-template-columns:1fr;min-height:0}.board .team{min-width:0}.team span{display:none}}
+/* bölüm girişi */
+.secintro{text-align:center;padding:34px 20px}
+.secintro .num{display:inline-block;background:var(--yellow2);border:3px solid #f6dc8c;color:#a37400;border-radius:99px;padding:6px 18px;font-weight:900;font-size:18px;letter-spacing:.06em}
+.secintro h2{font-size:clamp(40px,5vw,64px);margin:10px 0;font-weight:900;color:var(--purple)}
+.secintro p{font-size:clamp(22px,2.4vw,29px);max-width:880px;margin:0 auto;line-height:1.45;font-weight:700}
+.secintro svg.lupi{width:150px;height:150px}
+/* soru */
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.turn{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:24px;border-radius:18px;padding:8px 18px;animation:pulse 1.4s 2}
+.turn.t0{background:var(--pink)}.turn.t1{background:var(--purple)}.turn.t2{background:var(--teal)}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.meta{margin-left:auto;font-weight:800;color:var(--soft);font-size:17px;background:var(--purple2);border-radius:99px;padding:6px 14px}
+.tries{font-weight:900;font-size:17px;border-radius:99px;padding:6px 14px;background:var(--yellow2);color:#9a6b00}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scard{border:3px solid var(--line);border-radius:26px;padding:12px;text-align:center;background:#fff}
+.scard .lab{display:inline-block;background:var(--purple2);color:var(--purple);font-weight:900;border-radius:12px;padding:2px 12px;font-size:17px}
+.scard svg{width:100%;max-width:260px;height:auto;display:block;margin:4px auto}
+.scard .s{font-size:clamp(25px,2.8vw,34px);font-weight:900;line-height:1.3}
+.mystery{display:grid;place-items:center;height:200px}
+.mystery span{width:150px;height:150px;border-radius:30px;background:repeating-linear-gradient(45deg,#f3ecfb,#f3ecfb 12px,#fbf8ff 12px,#fbf8ff 24px);border:4px dashed #d8c8f0;display:grid;place-items:center;font-size:70px;font-weight:900;color:#c3b0e6}
+.reveal{animation:rv .8s both}
+@keyframes rv{0%{transform:scale(.4) rotate(-8deg);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.bigsent{text-align:center;font-size:clamp(32px,3.8vw,48px);font-weight:900;background:var(--yellow2);border:3px dashed #f3d478;border-radius:26px;padding:16px 20px;line-height:1.3}
+.bigsent .w{display:inline-block;border-radius:12px;padding:0 4px;transition:background .3s,color .3s}
+.bigsent .w.k1{background:#ffd9e8;color:#c4407a}.bigsent .w.k2{background:#d5f3f1;color:#127a75}
+.link{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px;font-size:26px;font-weight:900}
+.link span{border-radius:14px;padding:4px 14px}
+.link .a{background:#ffd9e8;color:#c4407a}.link .b{background:#d5f3f1;color:#127a75}
+.qtext{font-size:clamp(24px,2.7vw,32px);font-weight:900;margin:18px 0 12px;text-align:center;line-height:1.3}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;border:4px solid var(--line);border-radius:22px;background:#fff;padding:16px 18px;font-size:clamp(22px,2.4vw,28px);font-weight:800;box-shadow:0 6px 0 var(--line);min-height:84px;transition:transform .12s}
+.opt:active{transform:translateY(3px)}
+.opt .let{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:22px}
+.opt:nth-child(1) .let{background:var(--pink)}.opt:nth-child(2) .let{background:var(--purple)}.opt:nth-child(3) .let{background:var(--teal)}.opt:nth-child(4) .let{background:#e7a800}
+.opt.right{border-color:var(--ok);background:var(--ok2);color:#126b51;box-shadow:0 6px 0 #b6e7d4}
+.opt.wrong{border-color:var(--no);background:#fff1f4;opacity:.6;animation:shake .45s}
+.opt:disabled{cursor:default}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.fb{display:flex;align-items:center;gap:14px;margin-top:16px}
+.fb svg{width:84px;height:84px;flex:none}
+.fb div{flex:1;border-radius:22px;padding:14px 18px;font-size:clamp(20px,2.2vw,26px);font-weight:800;line-height:1.4}
+.fb.ok div{background:var(--ok2);border:3px solid #b6e7d4}.fb.no div{background:#fff1f4;border:3px solid #f6c5d2}.fb.info div{background:var(--purple2);border:3px solid #dccdf5}.fb.lost div{background:var(--yellow2);border:3px solid #f3d478}
+.fb.ok svg{animation:hop .6s}
+@keyframes hop{30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.pts{display:inline-block;background:#fff;border-radius:12px;padding:0 10px;margin-left:6px;color:var(--ok);font-weight:900}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--yellow2);border:3px solid #f3d478;color:#8a5d00;border-radius:16px;padding:6px 14px;font-weight:900;font-size:22px;margin-top:10px}
+.badge svg{width:30px;height:30px}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.pause{display:flex;gap:14px;align-items:center;background:#e8f8f7;border:3px dashed #93d8d3;border-radius:22px;padding:12px 16px;margin-top:14px}
+.pause svg{width:52px;height:52px;flex:none}
+.pause b{display:block;font-size:14px;letter-spacing:.08em;color:#158a85}
+.pause span{font-size:clamp(19px,2vw,24px);font-weight:800}
+/* atölye */
+.work{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}
+.bagbox{background:radial-gradient(circle at 50% 40%,#fff,#fbf5ff 70%);border:3px solid var(--line);border-radius:30px;padding:10px;text-align:center}
+.bagbox svg{width:100%;max-width:400px;height:auto}
+.bagbox h3{margin:0;font-size:clamp(40px,5vw,60px);letter-spacing:.12em;font-weight:900;color:var(--purple)}
+.wtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wt{border:4px solid var(--line);border-radius:20px;background:#fff;padding:16px 8px;font-size:clamp(22px,2.4vw,28px);font-weight:900;box-shadow:0 5px 0 var(--line)}
+.wt.on{border-color:var(--purple);background:var(--purple2);color:var(--purple);transform:translateY(-3px)}
+.wt.odd{animation:shake .45s;border-color:#f3d478;background:var(--yellow2)}
+.phr{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:64px;margin-top:14px;background:#fff;border:3px dashed var(--line);border-radius:20px;padding:10px}
+.phr span{background:#fff;border:3px solid #dccdf5;border-radius:16px;padding:6px 14px;font-size:clamp(22px,2.4vw,28px);font-weight:900;animation:rv .5s both}
+.phr .ph{color:#b7a9c9;font-weight:700;font-size:19px;align-self:center}
+.infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.infos div{background:var(--yellow2);border:3px solid #f3d478;border-radius:18px;padding:8px 10px;text-align:center;font-weight:900;font-size:22px;animation:rv .5s both}
+.infos small{display:block;color:#8a5d00;font-size:16px}
+/* keşif */
+.disc{text-align:center}
+.disc h2{font-size:clamp(32px,4vw,50px);margin:6px 0;font-weight:900;color:var(--purple)}
+.badges{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
+.badges .badge{animation:rv .5s both}
+.final{margin-top:18px;background:linear-gradient(135deg,#fff5fa,#f2ecff 55%,#e9f9f8);border:5px solid #cdb8f2;border-radius:34px;padding:24px 30px;animation:rv .8s both}
+.final p{font-size:clamp(25px,2.9vw,36px);font-weight:900;line-height:1.45;margin:0}
+.final p b{color:var(--pink)}
+/* final */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin-top:20px}
+.pod{width:230px;text-align:center}
+.pod .bar{border-radius:20px 20px 0 0;color:#fff;font-size:44px;font-weight:900;display:grid;place-items:center;animation:grow .9s both}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+.pod .nm{font-size:24px;font-weight:900}.pod .sc{font-size:30px;font-weight:900;margin:4px 0 8px}
+.pod svg{width:90px;height:90px}
+.win h1{text-align:center;font-size:clamp(38px,5vw,62px);margin:4px 0;color:var(--purple);font-weight:900}
+.win p{text-align:center;font-size:24px;font-weight:700;margin:4px 0}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(62,51,80,.45);z-index:60;display:grid;place-items:center}
+.modal .card{max-width:560px;text-align:center}
+.modal h3{font-size:30px;margin:6px 0 10px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media(max-width:860px){.pair,.opts,.work{grid-template-columns:1fr}.wtiles{grid-template-columns:1fr 1fr}.podium{gap:8px}.pod{width:31%}}
+.opts.wide{grid-template-columns:1fr}
+.bigsent .w.hl{background:#fff;border-bottom:5px solid #ffc93c;border-radius:10px 10px 4px 4px}
+.bigsent.tapmode .w{cursor:pointer;background:#fff;border:3px solid #f0dfa0;margin:4px 2px;padding:2px 12px;box-shadow:0 4px 0 #f3e3a8}
+.bigsent .w.right{background:#ddf6ec!important;color:#126b51;border-color:#22a77f!important}
+.bigsent .w.wrong{background:#fff1f4!important;color:#c4405f;border-color:#e46a86!important;opacity:.6;animation:shake .45s}
+.turn{background:var(--purple)}
+.board.g4 .team,.board.g5 .team,.board.g6 .team{min-width:0;padding:5px 10px 5px 6px}.board.g5 .team span,.board.g6 .team span{font-size:14px}.board.g6 .team b{font-size:22px}
+.setrow{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:900;margin:8px 0 12px}
+.setrow span{flex:1}.setrow b{min-width:40px;text-align:center;font-size:28px}.setrow .ib{font-size:24px;width:52px;height:52px}.setrow .ib:disabled{opacity:.35}
+.intro{min-height:0;padding-top:6px}.intro h1{font-size:clamp(40px,4.6vw,64px)}.intro p{margin:10px 0 14px}.tsetup{gap:8px;margin-bottom:10px}.tsetup div{padding:6px 12px}
+.tsetup .gname{flex:1;min-width:0;font:inherit;font-size:24px;font-weight:900;color:var(--ink);border:none;border-bottom:3px dashed var(--line);background:transparent;padding:4px 2px}
+.tsetup .gname:focus{outline:none;border-bottom-color:var(--purple)}
+.tsetup .edit{color:#b7a9c9;font-size:20px}
+.whybox{display:block;width:100%;margin-top:14px;text-align:left;border:3px dashed #cdb8f2;background:repeating-linear-gradient(45deg,#f6f1fd,#f6f1fd 14px,#fbf8ff 14px,#fbf8ff 28px);border-radius:22px;padding:14px 18px;font-size:clamp(20px,2.2vw,25px);font-weight:800;line-height:1.45}
+.whybox .lock{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--purple);color:#fff;font-weight:900;margin-right:12px;vertical-align:middle}
+.whybox .wt2{color:var(--purple);font-weight:900;vertical-align:middle}
+.whybox .wb{display:block;margin-top:10px}
+.whybox.open{border-style:solid;border-color:#ffc93c;background:#fffaf0}
+.whybox.open .lock{background:#e5a900}
+.whybox.open .wt2{color:#9a6b00}
+.picq{text-align:center;background:linear-gradient(#fff,#faf6ff);border:3px solid var(--line);border-radius:28px;padding:10px;max-width:380px;margin:0 auto}
+.picq svg{width:100%;max-width:330px;height:auto}
+.bigsent.small{font-size:clamp(24px,2.7vw,34px);padding:12px 14px;margin-top:8px}
+.bigsent .w.sel{background:#efe7ff!important;color:#6a49ad;border-color:#8a63d2!important;transform:translateY(-3px)}
+.bigsent.shake{animation:shake .45s}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><svg viewBox="0 0 200 200" id="logoSvg" aria-hidden="true"></svg>Kelimelerin Gizli Gücü</div>
+  <div class="board" id="board"></div>
+  <button class="ib" id="snd" aria-label="Ses"></button>
+  <button class="ib" id="fs" aria-label="Tam ekran"><svg viewBox="0 0 24 24" fill="none" stroke="#3e3350" stroke-width="2.5" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="ib" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="#3e3350" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>Sıfırla</button>
+</div>
+<main id="app"></main>
+<canvas id="cf"></canvas>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)},app=$('app');
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* ses */
+var AC=null,soundOn=true;
+function tone(f,d,ty,v,dl){if(!soundOn)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime+(dl||0),o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||0.16,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+0.05)}catch(e){}}
+function sTap(){tone(700,0.07,'triangle',0.1)}
+function sOk(){tone(660,0.12,'triangle');tone(880,0.14,'triangle',0.16,0.1);tone(1175,0.22,'triangle',0.16,0.2)}
+function sNo(){tone(300,0.16,'sine',0.14);tone(240,0.2,'sine',0.12,0.12)}
+function sMagic(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,0.18,'sine',0.12,i*0.08)})}
+function sWin(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){tone(f,0.22,'triangle',0.14,i*0.13)})}
+var SON='<svg viewBox="0 0 24 24" fill="none" stroke="#3e3350" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',SOFF='<svg viewBox="0 0 24 24" fill="none" stroke="#3e3350" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+$('snd').innerHTML=SON;$('snd').onclick=function(){soundOn=!soundOn;this.innerHTML=soundOn?SON:SOFF};
+$('fs').onclick=function(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}catch(e){}};
+/* konfeti */
+var cv=$('cf'),cx=cv.getContext('2d'),parts=[],raf=0,CC=['#ec5f95','#8a63d2','#1fb0aa','#ffc93c','#ffb3cf'];
+function fit(){cv.width=innerWidth;cv.height=innerHeight}fit();addEventListener('resize',fit);
+function burst(n,x,y){x=x==null?innerWidth/2:x;y=y==null?innerHeight*0.35:y;for(var i=0;i<n;i++)parts.push({x:x,y:y,vx:(Math.random()-0.5)*15,vy:Math.random()*-13-3,s:5+Math.random()*7,c:CC[i%5],r:Math.random()*6,vr:(Math.random()-0.5)*0.3,l:100+Math.random()*50,st:Math.random()<0.35});if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(function(p){return p.l>0});parts.forEach(function(p){p.vy+=0.4;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;cx.save();cx.globalAlpha=Math.min(1,p.l/30);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;if(p.st){cx.beginPath();for(var i=0;i<10;i++){var a=i*Math.PI/5-Math.PI/2,r=i%2?p.s*0.45:p.s;cx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}cx.fill()}else cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});if(parts.length)raf=requestAnimationFrame(loop);else{raf=0;cx.clearRect(0,0,cv.width,cv.height)}}
+
+/* ============ ÇİZİMLER ============ */
+function S(inner){return '<svg viewBox="0 0 200 200" aria-hidden="true">'+inner+'</svg>'}
+function star(x,y,r,c){var p=[];for(var i=0;i<10;i++){var a=i*Math.PI/5-Math.PI/2,rr=i%2?r*0.45:r;p.push((x+Math.cos(a)*rr).toFixed(1)+','+(y+Math.sin(a)*rr).toFixed(1))}return '<polygon points="'+p.join(' ')+'" fill="'+(c||'#ffc93c')+'" stroke="#e5a900" stroke-width="1.2" stroke-linejoin="round"/>'}
+function eyes(x,y,s,m){s=s||1;var d=13*s;
+ if(m==='happy')return '<path d="M'+(x-d-5*s)+' '+y+' q'+(5*s)+' '+(-7*s)+' '+(10*s)+' 0 M'+(x+d-5*s)+' '+y+' q'+(5*s)+' '+(-7*s)+' '+(10*s)+' 0" stroke="#33263d" stroke-width="'+(3*s)+'" fill="none" stroke-linecap="round"/>';
+ if(m==='tired')return '<path d="M'+(x-d-5*s)+' '+y+' h'+(10*s)+' M'+(x+d-5*s)+' '+y+' h'+(10*s)+'" stroke="#33263d" stroke-width="'+(3*s)+'" stroke-linecap="round"/><path d="M'+(x-d-5*s)+' '+(y+5*s)+' q'+(5*s)+' '+(4*s)+' '+(10*s)+' 0 M'+(x+d-5*s)+' '+(y+5*s)+' q'+(5*s)+' '+(4*s)+' '+(10*s)+' 0" stroke="#b9a6d6" stroke-width="'+(2.4*s)+'" fill="none"/>';
+ return '<ellipse cx="'+(x-d)+'" cy="'+y+'" rx="'+(4*s)+'" ry="'+(5*s)+'" fill="#33263d"/><ellipse cx="'+(x+d)+'" cy="'+y+'" rx="'+(4*s)+'" ry="'+(5*s)+'" fill="#33263d"/><circle cx="'+(x-d+1.4*s)+'" cy="'+(y-1.8*s)+'" r="'+(1.4*s)+'" fill="#fff"/><circle cx="'+(x+d+1.4*s)+'" cy="'+(y-1.8*s)+'" r="'+(1.4*s)+'" fill="#fff"/>'}
+function mouth(x,y,s,m){s=s||1;if(m==='big')return '<path d="M'+(x-9*s)+' '+y+' Q'+x+' '+(y+14*s)+' '+(x+9*s)+' '+y+'Z" fill="#e2487f" stroke="#33263d" stroke-width="'+(2.4*s)+'" stroke-linejoin="round"/>';if(m==='flat')return '<path d="M'+(x-6*s)+' '+(y+3*s)+' h'+(12*s)+'" stroke="#33263d" stroke-width="'+(3*s)+'" stroke-linecap="round"/>';if(m==='o')return '<ellipse cx="'+x+'" cy="'+(y+3*s)+'" rx="'+(4*s)+'" ry="'+(5*s)+'" fill="#33263d"/>';return '<path d="M'+(x-7*s)+' '+y+' Q'+x+' '+(y+8*s)+' '+(x+7*s)+' '+y+'" stroke="#33263d" stroke-width="'+(3*s)+'" fill="none" stroke-linecap="round"/>'}
+function blush(x,y,s){s=s||1;return '<ellipse cx="'+(x-22*s)+'" cy="'+(y+8*s)+'" rx="'+(6*s)+'" ry="'+(3.4*s)+'" fill="#ff8fb1" opacity=".55"/><ellipse cx="'+(x+22*s)+'" cy="'+(y+8*s)+'" rx="'+(6*s)+'" ry="'+(3.4*s)+'" fill="#ff8fb1" opacity=".55"/>'}
+var GRAY='#cfc8d8',GRAY2='#b8afc4';
+function bg(c){return '<rect x="6" y="6" width="188" height="188" rx="26" fill="'+(c||'#f6f1fb')+'"/>'}
+var P={};
+P.flower=function(red){var c=red?'#ef3e5c':GRAY,pt='';for(var k=0;k<6;k++)pt+='<ellipse cx="100" cy="58" rx="17" ry="27" fill="'+c+'" transform="rotate('+(k*60)+' 100 84)"/>';return S(bg(red?'#eafaf0':'#f4f2f6')+'<path d="M100 110 V186" stroke="'+(red?'#4ea86a':GRAY2)+'" stroke-width="8"/><path d="M100 160 q-34 -4 -38 -28 q26 0 38 22Z M100 148 q34 -4 38 -28 q-26 0 -38 22Z" fill="'+(red?'#6cc07f':GRAY2)+'"/>'+pt+'<circle cx="100" cy="84" r="20" fill="'+(red?'#ffd23f':'#e3dfe8')+'"/>'+(red?star(40,40,7)+star(164,52,6):''))};
+P.cat=function(small){var sc=small?0.62:1,c=small?'#ffb36b':GRAY,c2=small?'#ffd9a8':'#e3dfe8';var g='<path d="M58 120 l-6 -46 l34 26Z M142 120 l6 -46 l-34 26Z" fill="'+c+'"/><ellipse cx="100" cy="160" rx="52" ry="34" fill="'+c+'"/><circle cx="100" cy="116" r="44" fill="'+c+'"/><ellipse cx="100" cy="132" rx="18" ry="12" fill="'+c2+'"/>'+eyes(100,112,small?1.3:1)+'<path d="M96 126 h8 l-4 5Z" fill="#ff8fb1"/>'+mouth(100,132,0.8)+(small?blush(100,116,1):'')+'<path d="M150 170 q34 -4 26 -40" stroke="'+c+'" stroke-width="12" fill="none" stroke-linecap="round"/>';
+ return S(bg(small?'#fff3e6':'#f4f2f6')+'<rect x="14" y="176" width="172" height="12" rx="6" fill="'+(small?'#bfe8c9':'#e3dfe8')+'"/><g transform="translate(100 190) scale('+sc+') translate(-100 -190)">'+g+'</g>'+(small?'<rect x="130" y="40" width="44" height="26" rx="12" fill="#fff" stroke="#ffb36b" stroke-width="3"/><text x="152" y="59" text-anchor="middle" font-size="15" font-weight="900" fill="#e0823a" font-family="Nunito,Segoe UI,sans-serif">miyav</text>':''))};
+P.glass=function(broken){var w=broken?'#bfe3f7':'#d9e9f3',body='<path d="M64 52 L136 52 L126 172 L74 172Z" fill="'+(broken?'#eaf7ff':'#eef2f6')+'" stroke="'+(broken?'#7fb9de':GRAY2)+'" stroke-width="5" stroke-linejoin="round"/><path d="M70 100 L130 100 L126 172 L74 172Z" fill="'+w+'" opacity=".8"/>';
+ if(broken)body='<path d="M64 52 L104 52 L96 70 L112 82 L100 100 L136 52 L126 172 L74 172Z" fill="#eaf7ff" stroke="#7fb9de" stroke-width="5" stroke-linejoin="round"/><path d="M104 52 L96 70 L112 82 L98 104 L108 130 L96 150" stroke="#e46a86" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M118 60 L136 52" stroke="#7fb9de" stroke-width="5"/><path d="M40 182 l10 -8 l6 10Z M150 184 l12 -10 l4 12Z M128 186 l6 -6 l5 7Z" fill="#bfe3f7" stroke="#7fb9de" stroke-width="2"/><path d="M60 160 q-14 6 -22 22 M144 160 q14 8 20 22" stroke="#7fb9de" stroke-width="3" fill="none" stroke-dasharray="4 5"/>';
+ return S(bg(broken?'#fff4f6':'#f4f2f6')+'<rect x="20" y="172" width="160" height="16" rx="8" fill="'+(broken?'#e8c9a8':'#e3dfe8')+'"/>'+body)};
+P.student=function(tired){var sk=tired?'#ffd9bf':'#e8e3ee',hair=tired?'#5b3a2a':GRAY2,shirt=tired?'#7fb6ea':GRAY;
+ var g='<rect x="58" y="118" width="84" height="66" rx="26" fill="'+shirt+'"/><rect x="120" y="120" width="34" height="52" rx="10" fill="'+(tired?'#ec5f95':GRAY2)+'"/><circle cx="100" cy="82" r="36" fill="'+sk+'"/><path d="M64 78 Q64 42 100 42 Q136 42 136 78 Q122 60 100 62 Q80 58 64 78Z" fill="'+hair+'"/>';
+ g+=tired?eyes(100,84,0.95,'tired')+mouth(100,98,0.9,'o')+'<path d="M138 60 q6 10 0 14 q-6 -4 0 -14Z" fill="#7fc6ee"/><text x="150" y="44" font-size="22" font-weight="900" fill="#8a63d2" font-family="Nunito,Segoe UI,sans-serif">zzz</text>':eyes(100,84,0.9)+mouth(100,98,0.9,'flat');
+ return S(bg(tired?'#f1ecff':'#f4f2f6')+'<g'+(tired?' transform="rotate(6 100 190)"':'')+'>'+g+'</g>')};
+P.butterfly=function(col){var a=col?['#ec5f95','#8a63d2']:[GRAY,GRAY],b=col?['#ffc93c','#1fb0aa']:[GRAY,GRAY];
+ return S(bg(col?'#eafaf5':'#f4f2f6')+'<path d="M100 96 C70 40 24 46 30 86 C34 112 70 112 100 100Z" fill="'+a[0]+'"/><path d="M100 96 C130 40 176 46 170 86 C166 112 130 112 100 100Z" fill="'+a[1]+'"/><path d="M100 104 C76 120 50 150 70 162 C86 170 98 140 100 112Z" fill="'+b[0]+'"/><path d="M100 104 C124 120 150 150 130 162 C114 170 102 140 100 112Z" fill="'+b[1]+'"/>'+(col?'<circle cx="62" cy="80" r="9" fill="#fff" opacity=".8"/><circle cx="138" cy="80" r="9" fill="#fff" opacity=".8"/><circle cx="78" cy="140" r="6" fill="#fff" opacity=".8"/><circle cx="122" cy="140" r="6" fill="#fff" opacity=".8"/><circle cx="50" cy="96" r="5" fill="#ffc93c"/><circle cx="150" cy="96" r="5" fill="#1fb0aa"/>':'')+'<rect x="94" y="80" width="12" height="80" rx="6" fill="#4a3a5a"/><path d="M98 82 q-10 -22 -20 -24 M102 82 q10 -22 20 -24" stroke="#4a3a5a" stroke-width="3" fill="none"/>'+(col?star(36,30,7)+star(168,170,7,'#ec5f95'):''))};
+P.house=function(big){var g;if(big)g='<rect x="22" y="74" width="156" height="108" rx="6" fill="#ffd6e5"/><path d="M12 80 L100 18 L188 80Z" fill="#8a63d2"/>'+[0,1,2,3].map(function(i){return '<rect x="'+(34+i*36)+'" y="90" width="22" height="22" rx="4" fill="#c9ecff" stroke="#fff" stroke-width="3"/><rect x="'+(34+i*36)+'" y="124" width="22" height="22" rx="4" fill="#c9ecff" stroke="#fff" stroke-width="3"/>'}).join('')+'<rect x="88" y="150" width="24" height="32" rx="6" fill="#8a5a3e"/><rect x="138" y="30" width="16" height="30" fill="#c9b2f0"/>';
+ else g='<rect x="70" y="118" width="60" height="64" rx="4" fill="'+GRAY+'"/><path d="M62 122 L100 88 L138 122Z" fill="'+GRAY2+'"/><rect x="92" y="150" width="16" height="32" rx="3" fill="'+GRAY2+'"/>';
+ return S(bg(big?'#eaf6ff':'#f4f2f6')+'<rect x="10" y="180" width="180" height="12" rx="6" fill="'+(big?'#bfe8c9':'#e3dfe8')+'"/>'+g)};
+function lupi(m){var ey=m==='ok'?eyes(84,84,1.2,'happy'):eyes(84,84,1.2),mo=m==='ok'?mouth(84,104,1.1,'big'):m==='no'?mouth(84,104,1.1,'o'):mouth(84,102,1.1);
+ return '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M126 126 L178 178" stroke="#8a63d2" stroke-width="22" stroke-linecap="round"/><path d="M126 126 L178 178" stroke="#a98be6" stroke-width="10" stroke-linecap="round"/><circle cx="84" cy="88" r="62" fill="#ffc93c"/><circle cx="84" cy="88" r="50" fill="#eaf8ff"/><path d="M52 66 q14 -18 34 -16" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>'+ey+mo+blush(84,88,1.1)+'</svg>'}
+$('logoSvg').innerHTML=lupi().replace(/^<svg[^>]*>|<\/svg>$/g,'');
+var TEACH='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><circle cx="32" cy="24" r="11" fill="#ffd9bf"/><path d="M21 22 Q22 11 32 11 Q42 11 43 22 Q38 16 32 17 Q26 16 21 22Z" fill="#5b3a2a"/><path d="M14 56 Q16 38 32 37 Q48 38 50 56Z" fill="#1fb0aa"/><rect x="40" y="6" width="20" height="14" rx="5" fill="#ffc93c"/><path d="M44 20 l-2 5 l6 -5Z" fill="#ffc93c"/></svg>';
+var BADGE_ICON='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.7-5.4 4.9 1.6 7.1L12 17.6 5.6 21.3l1.6-7.1L1.8 9.3 9 8.6z" fill="#ffc93c" stroke="#e5a900" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+
+/* ============ VERİ ============ */
+var GNAMES=['Pembe Grup','Mor Grup','Turkuaz Grup','Sarı Grup','Mavi Grup','Turuncu Grup'],TCOL=['#ec5f95','#8a63d2','#1fb0aa','#e5a900','#3d8fe0','#f07c3a'],TEAMS=GNAMES.slice(0,3);
+/* t: opt = seçenekli, tap = cümlede kelimeye dokun, hl = vurgulu kelime + seçenek
+   ok: doğru seçenek her zaman o[0]; tap için c = doğru kelime(ler) */
+var ROUNDS=[
+ {n:'1. TUR',t:'Isınma Turu',d:'Cümleleri dikkatle okuyun. Her varlığa “Nasıl bir…?” diye sormayı unutmayın!',icon:'warm',qs:[
+  {t:'tap',s:'Kardeşim kırmızı bir uçurtma aldı.',q:'Cümlede ismi niteleyen kelimeye dokun.',c:['kırmızı'],exp:'Nasıl bir uçurtma? <b>Kırmızı</b> uçurtma. “bir” ise sayı ve belirsizlik bildirir; uçurtmanın nasıl olduğunu anlatmaz. Niteleyen kelime ile isim arasına “bir” girebilir.',hint:'“bir” kelimesi uçurtmanın nasıl olduğunu mu, kaç tane olduğunu mu söylüyor?'},
+  {t:'opt',s:'Dedem ______ gözlüğünü takıp gazeteyi okudu.',q:'Boşluğa hangi kelime gelirse gözlüğü niteler?',o:['yeni','dikkatle','her sabah','yavaşça'],exp:'Dört kelime de cümleye uyuyor, ama yalnızca biri gözlüğü anlatıyor: Nasıl bir gözlük? <b>Yeni</b> gözlük. “dikkatle” ve “yavaşça” takma işinin nasıl yapıldığını, “her sabah” zamanı bildirir.'},
+  {t:'multi',s:'Şekerli çayın yanında tuzsuz peynir yedim.',q:'Cümledeki ismi niteleyen bütün kelimelere dokun, sonra “Kontrol et”e bas.',c:['Şekerli','tuzsuz'],exp:'Nasıl bir çay? <b>Şekerli</b>. Nasıl bir peynir? <b>Tuzsuz</b>. “-li” ve “-siz” ekleriyle türeyen kelimeler de varlıkların nasıl olduğunu anlatabilir.',hint:'Cümlede iki varlık nitelenmiş. Ekli kelimeleri de gözden kaçırma.'},
+  {t:'tap',s:'Annem akşam yemeğinde sıcacık bir çorba yaptı.',q:'Cümlede ismi niteleyen kelimeye dokun.',c:['sıcacık'],exp:'Nasıl bir çorba? <b>Sıcacık</b> çorba. “akşam yemeği” ise bir öğünün adıdır; “akşam” yemeğin nasıl olduğunu değil, hangi yemek olduğunu belirtir.',hint:'“akşam” yemeğin nasıl olduğunu mu, yoksa hangi yemek olduğunu mu söylüyor?'},
+  {t:'hl',s:'Bahçedeki yaşlı ceviz ağacı rüzgârda sallanıyordu.',w:['yaşlı'],q:'“yaşlı” kelimesi hangi varlığı niteliyor?',o:['Ağaç','Ceviz','Bahçe','Rüzgâr'],exp:'Yaşlı olan cevizler değil, <b>ağaç</b>. “ceviz” ağacın türünü bildirir; “yaşlı” ise “ceviz ağacı”nın nasıl olduğunu anlatır.'},
+  {t:'opt',q:'Hangi ifadede niteleyen kelime varlığın <b>şeklini</b> anlatır?',o:['Üçgen çatı','Ekşi elma','Gürültülü sokak','Islak havlu'],exp:'<b>Üçgen</b> çatı: şekil. Ekşi elma tadı, gürültülü sokak sesi, ıslak havlu durumu anlatır.'},
+  {t:'opt',q:'Hangi cümlede “iyi” kelimesi bir varlığı niteliyor?',o:['İyi bir arkadaş her zaman yanındadır.','Bu sabah çok iyi uyudum.','Ödevini iyi yapmışsın.','Kardeşim iyi şarkı söyler.'],exp:'Nasıl bir arkadaş? <b>İyi</b> bir arkadaş. Diğer cümlelerde “iyi” uyuma, yapma ve şarkı söyleme işlerinin nasıl yapıldığını anlatıyor.'}]},
+ {n:'2. TUR',t:'Kim, Ne, Nasıl?',d:'Bir kelime hangi varlığı anlatıyor, o varlığın hangi özelliğini söylüyor? Cümleleri iki kez okuyun!',icon:'lens',qs:[
+  {t:'hl',s:'Küçük kızın kırmızı balonu yüksek ağaca takıldı.',w:['yüksek'],q:'“yüksek” kelimesi hangi varlığı niteliyor?',o:['Ağaç','Balon','Kız','Takılmak'],exp:'Yüksek olan <b>ağaç</b>. Cümlede üç niteleyen kelime var: <b>küçük</b> kız, <b>kırmızı</b> balon, <b>yüksek</b> ağaç. Her biri hemen sonra gelen ismi anlatıyor.'},
+  {t:'multi',s:'Uzun, ince bir dal bulup küçük kulübemizin kapısına astık.',q:'Cümledeki ismi niteleyen bütün kelimelere dokun, sonra “Kontrol et”e bas.',c:['Uzun','ince','küçük'],exp:'Nasıl bir dal? <b>Uzun, ince</b> bir dal. Nasıl bir kulübe? <b>Küçük</b> kulübe. Bir varlık birden fazla kelimeyle nitelenebilir. “bir” ise sayı bildirir.',hint:'Bir varlık birden fazla kelimeyle nitelenebilir. “dal”a ve “kulübe”ye ayrı ayrı sor.'},
+  {t:'pair2',a:'Hızlı araba önümüzden geçti.',b:'Araba önümüzden hızlı geçti.',w:'hızlı',q:'Hangi cümlede “hızlı” kelimesi arabanın nasıl bir araba olduğunu anlatıyor?',o:['Yalnızca 1. cümlede','Yalnızca 2. cümlede','İki cümlede de','Hiçbir cümlede'],exp:'1. cümle: Nasıl bir araba? <b>Hızlı araba</b>. 2. cümle: Araba nasıl geçti? <b>Hızlı geçti</b>. İkinci cümlede “hızlı” arabayı değil, geçme işini anlatıyor.'},
+  {t:'opt',q:'Hangi cümlede <b>aynı varlık</b> iki ayrı kelimeyle nitelenmiştir?',o:['Yaşlı, yorgun adam banka oturdu.','Yaşlı adam yorgun atı sürdü.','Adam yorgunca banka oturdu.','Yaşlılar parkta yürüyüş yaptı.'],exp:'Nasıl bir adam? <b>Yaşlı, yorgun</b> adam: iki kelime de adamı niteliyor. 2. cümlede “yaşlı” adamı, “yorgun” atı niteliyor. “yorgunca” oturma işini anlatıyor. “Yaşlılar”da ise nitelenen bir isim yok.'},
+  {t:'hl',s:'Annemin pişirdiği nefis kurabiyeler bir anda bitti.',w:['nefis'],q:'“nefis” kelimesi neyi anlatıyor?',o:['Kurabiyelerin tadının nasıl olduğunu','Kurabiyeleri kimin pişirdiğini','Kurabiyelerin ne zaman bittiğini','Kurabiyelerin kaç tane olduğunu'],exp:'Nasıl kurabiyeler? <b>Nefis</b>, yani çok lezzetli. Kurabiyeleri kimin pişirdiğini “annemin pişirdiği” söylüyor.'},
+  {t:'opt',q:'Hangisi diğerlerinden farklıdır?',o:['Erken kalktı','Dikenli gül','Bulutlu gökyüzü','Tozlu raf'],exp:'Dikenli gül, bulutlu gökyüzü, tozlu raf: Üçünde de kelime bir varlığın nasıl olduğunu anlatıyor. “Erken kalktı”da ise “erken” kalkma işinin zamanını bildiriyor.'},
+  {t:'opt',q:'Hangi cümlede niteleyen kelime <b>mecaz anlamda</b> kullanılmıştır?',o:['Komşumuz bize sıcak bir gülümsemeyle baktı.','Sıcak çorbayı üfleyerek içtim.','Soğuk suyla ellerimi yıkadım.','Yumuşak yastığa başımı koydum.'],exp:'Bir gülümseme gerçekten sıcak olmaz; burada “sıcak” <b>içten, samimi</b> anlamında. Diğer cümlelerde kelimeler gerçek anlamıyla kullanılmış.'},
+  {t:'hl',s:'Dağın tepesindeki karlı zirveler güneşte parlıyordu.',w:['karlı'],q:'“karlı” kelimesi zirveler hakkında ne söylüyor?',o:['Üzerlerinde kar olduğunu','Nerede olduklarını','Ne zaman parladıklarını','Kaç tane olduklarını'],exp:'Nasıl zirveler? <b>Karlı</b>, yani üzerleri karla kaplı. Nerede olduklarını “dağın tepesindeki” söylüyor.'}]},
+ {n:'3. TUR',t:'Kelimeyi Tanı',d:'Aynı kelime her cümlede aynı görevi yapmaz. Kelimenin cümlede neyi anlattığına bakın!',icon:'lens2',qs:[
+  {t:'opt',q:'Hangi cümlede “yaşlı” kelimesi bir ismi niteliyor?',o:['Yaşlı komşumuza alışverişte yardım ettik.','Otobüste yaşlılara yer verdik.','Yaşlıların tecrübesinden yararlanmalıyız.','Yaşlılar parkta sohbet ediyordu.'],exp:'Nasıl bir komşu? <b>Yaşlı</b> komşu. Diğer cümlelerde “yaşlılar” kişilerin yerine kullanılmış; kelimenin kendisi isim olmuş, nitelediği bir isim yok.'},
+  {t:'hl',s:'Öğretmenimiz bugün çok güzel konuştu.',w:['güzel'],q:'Bu cümlede “güzel” kelimesi neyi anlatıyor?',o:['Konuşma işinin nasıl yapıldığını','Öğretmenin nasıl biri olduğunu','Konuşmanın ne zaman olduğunu','Öğretmenin görünüşünü'],exp:'Öğretmen nasıl konuştu? <b>Güzel konuştu</b>. Burada “güzel” bir işin nasıl yapıldığını anlatıyor; bir varlığı nitelemiyor. “Güzel bir konuşma” deseydik konuşmayı nitelerdi.'},
+  {t:'pair2',a:'Dedem merdivenleri ağır ağır çıktı.',b:'Ağır çantayı zorla taşıdım.',w:'ağır',q:'Hangi cümlede “ağır” kelimesi bir varlığı niteliyor?',o:['Yalnızca 1. cümlede','Yalnızca 2. cümlede','İki cümlede de','Hiçbir cümlede'],r:1,exp:'1. cümle: Dede nasıl çıktı? <b>Ağır ağır</b>, yani yavaşça; merdivenler ağır değil. 2. cümle: Nasıl bir çanta? <b>Ağır çanta</b>.'},
+  {t:'tap',s:'Kardeşim bana çok komik bir hikâye anlattı.',q:'Cümlede ismi niteleyen kelimeye dokun.',c:['komik'],exp:'Nasıl bir hikâye? <b>Komik</b> hikâye. “çok” komikliğin derecesini artırır, “bir” sayı bildirir; ikisi de hikâyenin nasıl olduğunu tek başına söylemez.',hint:'“çok” tek başına bir şey anlatıyor mu? Hikâyeye “Nasıl bir hikâye?” diye sor.'},
+  {t:'opt',q:'Hangi cümlede “doğru” kelimesi bir varlığı niteliyor?',o:['Doğru cevabı ilk Ayşe buldu.','Akşama doğru eve döndük.','Öğretmenimiz doğru söylüyor.','Ok, hedefe doğru uçtu.'],exp:'Nasıl bir cevap? <b>Doğru</b> cevap. Diğerlerinde “doğru” zaman (akşama doğru), söyleme işinin nasıl yapıldığı (doğru söylüyor) ve yön (hedefe doğru) bildiriyor.'},
+  {t:'opt',s:'Kardeşim ______ bir sesle şarkı söyledi.',q:'Boşluğa hangi kelime gelirse “ses” kelimesini niteler?',o:['ince','sonra','burada','çoktan'],exp:'Nasıl bir ses? <b>İnce</b> bir ses. “sonra” ve “çoktan” zaman, “burada” yer bildirir.'},
+  {t:'opt',q:'Hangi cümlede ismi niteleyen bir kelime <b>yoktur</b>?',o:['Çocuklar bahçede neşeyle koşturdu.','Neşeli çocuklar bahçede koşturdu.','Çocuklar geniş bahçede koşturdu.','Çocuklar yemyeşil çimlerde koşturdu.'],exp:'İlk cümlede “neşeyle” koşturma işinin nasıl yapıldığını anlatıyor; hiçbir isim nitelenmiyor. Diğerlerinde neşeli çocuklar, geniş bahçe, yemyeşil çimler var.'},
+  {t:'opt',q:'Hangi cümlede “tatlı” kelimesi bir ismi niteliyor?',o:['Tatlı kek fırından yeni çıktı.','Kardeşim bize tatlı tatlı gülümsedi.','Tatlıyı yemekten sonra yiyeceğiz.','Bebek uykusunda tatlı tatlı güldü.'],exp:'Nasıl bir kek? <b>Tatlı</b> kek. “Tatlıyı yiyeceğiz” cümlesinde “tatlı” bir yiyeceğin adıdır, yani isimdir. Diğerlerinde gülümseme ve gülme işlerinin nasıl yapıldığını anlatıyor.'}]},
+ {n:'4. TUR',t:'Usta Dedektif',d:'Son tur en zorlu tur! Her kelimeyi tek tek inceleyin, aceleye gerek yok.',icon:'star',qs:[
+  {t:'opt',s:'Çalışkan öğrenciler zor soruları kısa sürede çözdü.',q:'Bu cümlede kaç tane ismi niteleyen kelime var?',o:['3','2','1','4'],exp:'<b>Çalışkan</b> öğrenciler, <b>zor</b> sorular, <b>kısa</b> süre: 3 tane. “kısa”yı gözden kaçırmayın: Nasıl bir sürede? Kısa sürede.'},
+  {t:'multi',s:'Soğuk bir kış sabahı, sıcak çorbamızı içip kalın montlarımızı giydik.',q:'Cümledeki ismi niteleyen bütün kelimelere dokun, sonra “Kontrol et”e bas.',c:['Soğuk','sıcak','kalın'],exp:'<b>Soğuk</b> kış sabahı, <b>sıcak</b> çorba, <b>kalın</b> montlar. “kış sabahı” bir sabahın adıdır; “kış” sabahın nasıl olduğunu değil, hangi mevsimin sabahı olduğunu bildirir.',hint:'Üç varlık nitelenmiş. “kış” sabahın nasıl olduğunu mu, hangi sabah olduğunu mu söylüyor?'},
+  {t:'opt',s:'Kocaman dalgalar renkli şemsiyeleri sahilde hızla devirdi.',q:'Bu cümlede kaç tane ismi niteleyen kelime var?',o:['2','3','1','4'],exp:'<b>Kocaman</b> dalgalar, <b>renkli</b> şemsiyeler: 2 tane. “hızla” devirme işinin nasıl yapıldığını, “sahilde” yeri anlatıyor.'},
+  {t:'opt',q:'Hangi kelime “dağ”, “bina” ve “ses” kelimelerinin üçünü de niteleyebilir?',o:['Yüksek','Karlı','Katlı','Kısık'],exp:'<b>Yüksek</b> dağ, yüksek bina, yüksek ses. Karlı dağ olur ama “karlı ses” olmaz; katlı bina olur ama “katlı dağ” olmaz; kısık ses olur ama “kısık bina” olmaz.'},
+  {t:'opt',q:'Hangi cümlede niteleyen kelime ile nitelediği isim arasında başka bir kelime vardır?',o:['Annem kırmızı bir elbise aldı.','Annem kırmızı elbiseyi giydi.','Annem yeni elbiseyi dolaba astı.','Annem eski elbiseyi kardeşime verdi.'],exp:'“<b>kırmızı</b> bir <b>elbise</b>”: Niteleyen kelime ile elbise arasında “bir” var. Araya “bir” girse de “kırmızı” yine elbiseyi niteliyor.'},
+  {t:'opt',q:'Hangi cümlede niteleyen kelime bir insanın <b>karakterini</b> anlatır?',o:['Cömert komşumuz herkese yardım eder.','Uzun boylu adam kapıyı açtı.','Yorgun işçi eve döndü.','Islak şemsiyeyi kuruttuk.'],exp:'<b>Cömert</b>: elindekini paylaşmayı seven; bir karakter özelliği. “Uzun boylu” görünüşü, “yorgun” o anki durumu anlatır; “ıslak” ise insanı değil şemsiyeyi niteler.'},
+  {t:'opt',q:'Aşağıdakilerden hangisi “ağaç” ismini nitelemek için kullanılamaz?',o:['Hızla','Yaşlı','Yapraksız','Gölgeli'],exp:'Yaşlı ağaç, yapraksız ağaç, gölgeli ağaç olur; ama “hızla ağaç” olmaz. “Hızla” bir işin nasıl yapıldığını anlatır, bir varlığı nitelemez.'}]}
+];
+var BANK=0;ROUNDS.forEach(function(R){BANK+=R.qs.length});
+
+/* ============ DURUM ============ */
+var G=3,per=10,score=[0,0,0],QL=[],qi=0;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function maxPer(){return Math.min(10,Math.floor(BANK/G))}
+function drawBoard(active){$('board').className='board g'+G;$('board').innerHTML=TEAMS.map(function(t,i){return '<div class="team'+(active===i?' on':'')+'" style="'+(active===i?'border-color:'+TCOL[i]+';box-shadow:0 0 0 5px '+TCOL[i]+'33':'')+'"><i style="background:'+TCOL[i]+'"></i><span>'+esc(t)+'</span><b id="sc'+i+'">'+score[i]+'</b></div>'}).join('')}
+function addScore(t,p){score[t]+=p;var b=$('sc'+t);if(b){b.textContent=score[t];b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}}
+function fb(el,html,kind){el.innerHTML='<div class="fb '+kind+' fadein">'+lupi(kind==='ok'?'ok':kind==='no'?'no':'')+'<div>'+html+'</div></div>'}
+function roundIcon(k){if(k==='trap')return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff6d8"/><path d="M50 18 L86 80 H14Z" fill="#ffc93c" stroke="#e5a900" stroke-width="5" stroke-linejoin="round"/><rect x="46" y="40" width="8" height="22" rx="4" fill="#3e3350"/><circle cx="50" cy="70" r="5" fill="#3e3350"/></svg>';
+ if(k==='star')return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#efe7ff"/>'+star(50,52,34,'#ffc93c')+'</svg>';
+ return lupi(k==='warm'?'ok':'')}
+function buildList(){var T=G*per,sizes=ROUNDS.map(function(R){return R.qs.length}),take=sizes.map(function(s){return Math.floor(T*s/BANK)}),sum=take.reduce(function(a,b){return a+b},0),order=[2,1,0,3],k=0;
+ while(sum<T){var r=order[k%4];if(take[r]<sizes[r]){take[r]++;sum++}k++}
+ QL=[];ROUNDS.forEach(function(R,ri){var qs=R.qs.slice(0,take[ri]);qs.forEach(function(q,j){QL.push({r:ri,q:q,k:j,of:qs.length})})})}
+
+/* ============ KURULUM ============ */
+function intro(){TEAMS=TEAMS.slice(0,G);drawBoard(-1);
+ app.innerHTML='<div class="intro fadein"><div><h1>Kelimelerin <span>Gizli Gücü</span></h1><p>Ders bitti, şimdi sıra yarışmada! Dört tur, birbirinden farklı sorular. İlk denemede doğru cevap 100, ikinci denemede 50 puan.</p>'+
+ '<div class="setrow"><span>Grup sayısı</span><button class="ib" id="gm">−</button><b id="gN"></b><button class="ib" id="gp">+</button></div>'+
+ '<div class="tsetup" id="names"></div>'+
+ '<div class="setrow"><span>Her grup kaç soru cevaplasın?</span><button class="ib" id="pm">−</button><b id="pN"></b><button class="ib" id="pp">+</button></div>'+
+ '<p id="plan" style="font-size:19px;margin:4px 0 18px;font-weight:800;color:#6a49ad"></p><div class="row" style="justify-content:flex-start;margin-top:0"><button class="btn pink" id="go" style="font-size:28px;padding:18px 40px">Oyuna Başla ▶</button><button class="btn ghost" id="remind">Kısa hatırlatma</button></div></div>'+
+ '<div style="text-align:center">'+lupi('ok').replace('<svg','<svg style="width:min(100%,340px)"')+'</div></div>';
+ function names(){$('names').innerHTML=TEAMS.map(function(t,i){return '<div><i style="background:'+TCOL[i]+'"></i><input class="gname" data-i="'+i+'" value="'+esc(t)+'" maxlength="18" aria-label="'+(i+1)+'. grubun adı"><span class="edit">✎</span></div>'}).join('');
+  [].forEach.call(document.querySelectorAll('.gname'),function(inp){inp.addEventListener('input',function(){var v=inp.value.trim();TEAMS[+inp.getAttribute('data-i')]=v||GNAMES[+inp.getAttribute('data-i')];drawBoard(-1)});inp.addEventListener('focus',function(){inp.select()})})}
+ function upd(){per=Math.max(3,Math.min(maxPer(),per));$('gN').textContent=G;$('pN').textContent=per;$('plan').innerHTML='Toplam <b>'+(G*per)+'</b> soru · yaklaşık '+Math.round(G*per*1.3)+' dakika';$('gm').disabled=G<=2;$('gp').disabled=G>=6;$('pm').disabled=per<=3;$('pp').disabled=per>=maxPer()}
+ $('gm').onclick=function(){if(G>2){G--;TEAMS=TEAMS.slice(0,G);score=score.slice(0,G);sTap();names();drawBoard(-1);upd()}};
+ $('gp').onclick=function(){if(G<6){TEAMS.push(GNAMES[G]);score.push(0);G++;sTap();names();drawBoard(-1);upd()}};
+ $('pm').onclick=function(){per--;sTap();upd()};$('pp').onclick=function(){per++;sTap();upd()};
+ names();upd();
+ $('remind').onclick=function(){sTap();var m=document.createElement('div');m.className='modal';m.innerHTML='<div class="card fadein" style="max-width:760px;text-align:left">'+lupi('ok').replace('<svg','<svg style="width:90px;height:90px;float:right"')+'<h3>Kısa hatırlatma</h3><p style="font-size:23px;font-weight:700;line-height:1.5">Varlıkların <b>nasıl olduğunu</b> (rengini, şeklini, boyutunu, durumunu…) anlatan kelimelere <b style="color:#ec5f95">ismi niteleyen kelimeler</b> denir.</p><p style="font-size:22px;font-weight:700;line-height:1.5">Bulmak için varlığa sor: <b>“Nasıl bir …?”</b><br>Nasıl bir ekmek? → <b>taze</b> ekmek</p><p style="font-size:21px;font-weight:700;line-height:1.5;background:#fff6d8;border-radius:16px;padding:10px 14px">Dikkat: “hızlı <b>araba</b>” ile “hızlı <b>koştu</b>” aynı değil. İkincisinde kelime bir işin nasıl yapıldığını anlatır.</p><div class="row"><button class="btn" id="mOk">Tamam</button></div></div>';document.body.appendChild(m);$('mOk').onclick=function(){m.remove()}};
+ $('go').onclick=function(){sMagic();score=TEAMS.map(function(){return 0});buildList();qi=0;roundIntro(0)}}
+function roundIntro(ri){var R=ROUNDS[ri];drawBoard(-1);
+ app.innerHTML='<div class="card secintro fadein"><span style="display:inline-block;width:140px;height:140px">'+roundIcon(R.icon)+'</span><br><div class="num">'+R.n+'</div><h2>'+R.t+'</h2><p>'+R.d+'</p>'+(R.tip?'<div class="fb lost" style="max-width:900px;margin:18px auto 0;text-align:left">'+lupi()+'<div>'+R.tip+'</div></div>':'')+'<div class="row"><button class="btn" id="st">Başlayalım ▶</button></div></div>';
+ $('st').onclick=function(){sTap();question()};scrollTo(0,0)}
+
+/* ============ SORU ============ */
+function question(review,rteam){var E=QL[qi],R=ROUNDS[E.r],Q=E.q,team=review?rteam:qi%G,tries=0,done=false;
+ drawBoard(team);
+ var RI=String(Q.r||0),order=(Q.t==='tap'||Q.t==='multi')?[]:Q.t==='pair2'?[0,1,2,3]:shuf([0,1,2,3]),L=['A','B','C','D'];
+ var head='<div class="qhead"><span class="turn" style="background:'+TCOL[team]+'">Sıra: '+esc(TEAMS[team])+'</span><span class="tries" id="tries">'+(review?'Tekrar gösterim · puan yok':'1. hak · 100 puan')+'</span><span class="meta">'+R.t+' · '+(E.k+1)+' / '+E.of+' · Soru '+(qi+1)+' / '+QL.length+'</span></div>';
+ var sent='';
+ function sentHTML(txt,cls,id){return '<div class="bigsent'+(cls||'')+'"'+(id?' id="'+id+'"':'')+'>'+txt.split(' ').map(function(w){var clean=w.replace(/[.,!?]/g,'');var hl=(Q.t==='hl'&&Q.w.indexOf(clean)>=0)||(Q.t==='pair2'&&clean.toLowerCase()===Q.w);return '<span class="w'+(hl?' hl':'')+'">'+w+'</span>'}).join(' ')+'</div>'}
+ if(Q.t==='pic')sent='<div class="picq">'+P[Q.pic](true)+'</div>';
+ else if(Q.t==='pair2')sent='<div class="pair"><div class="scard"><span class="lab">1. cümle</span>'+sentHTML(Q.a,' small')+'</div><div class="scard"><span class="lab">2. cümle</span>'+sentHTML(Q.b,' small')+'</div></div>';
+ else if(Q.s&&Q.t==='multi')sent=sentHTML(Q.s,' tapmode','bs');
+ else if(Q.s){sent='<div class="bigsent'+(Q.t==='tap'?' tapmode':'')+'" id="bs">'+Q.s.split(' ').map(function(w,i){var clean=w.replace(/[.,!?]/g,'');var hl=Q.t==='hl'&&Q.w.indexOf(clean)>=0;return '<span class="w'+(hl?' hl':'')+'">'+w+'</span>'}).join(' ')+'</div>'}
+ var opts=Q.t==='tap'?'':Q.t==='multi'?'<div class="row"><button class="btn" id="chk">Kontrol et</button></div>':'<div class="opts'+(Q.o[0].length>26?' wide':'')+'" id="opts">'+order.map(function(oi,k){return '<button class="opt" data-i="'+oi+'"><span class="let">'+L[k]+'</span><span>'+Q.o[oi]+'</span></button>'}).join('')+'</div>';
+ app.innerHTML='<div class="card fadein">'+head+sent+'<div class="qtext">'+Q.q+'</div>'+opts+'<div id="fb"></div><div id="why"></div><div id="after"></div><div class="ctrl"><button class="btn ghost" id="again">↺ Soruyu tekrar göster</button><button class="btn teal" id="next">'+(qi<QL.length-1?(QL[qi+1].r!==E.r?'Turu bitir ▶':'Sonraki soru ▶'):'Sonuçlar ▶')+'</button></div></div>';
+ function finish(){done=true;if(!review)qi++;
+  if(Q.t==='tap'||Q.t==='multi'){[].forEach.call($('bs').querySelectorAll('.w'),function(x){x.classList.remove('sel');var c=x.textContent.replace(/[.,!?]/g,'');if(Q.c.indexOf(c)>=0)x.classList.add('right')});$('bs').classList.remove('tapmode');var ck=$('chk');if(ck)ck.parentNode.remove()}
+  else [].forEach.call($('opts').children,function(b){b.disabled=true;if(b.getAttribute('data-i')===RI)b.classList.add('right')});
+  $('why').innerHTML='<button class="whybox fadein" id="whyBtn"><span class="lock">?</span><span class="wt2">Gerekçeyi göster</span><span class="wb hide">'+Q.exp+'</span></button>';
+  $('whyBtn').onclick=function(){var wb=this.querySelector('.wb');if(wb.classList.contains('hide')){sMagic();wb.classList.remove('hide');this.classList.add('open');this.querySelector('.wt2').textContent='Gerekçe';this.querySelector('.lock').textContent='!'}else{sTap();wb.classList.add('hide');this.classList.remove('open');this.querySelector('.wt2').textContent='Gerekçeyi göster';this.querySelector('.lock').textContent='?'}};
+  $('after').innerHTML='<div class="pause fadein">'+TEACH+'<div><b>ÖĞRETMEN DURAĞI</b><span>Önce gruba sorun: “Neden bu cevap?” Sonra gerekçe kutusunu açın.</span></div></div>';$('next').classList.add('ready')}
+ function right(el){var p=tries===0?100:50;sOk();var rc=el.getBoundingClientRect();burst(90,rc.left+rc.width/2,rc.top);
+  if(!review){addScore(team,p);fb($('fb'),'Doğru cevap! <span class="pts">+'+p+' puan</span>','ok')}else fb($('fb'),'Doğru cevap!','ok');finish()}
+ function wrong(el){el.classList.add('wrong');if(el.tagName==='BUTTON')el.disabled=true;sNo();tries++;
+  if(tries===1){fb($('fb'),'Bir şansın daha var! Biraz daha dikkatli düşün.'+(Q.hint?'<br><small>İpucu: '+Q.hint+'</small>':''),'no');if(!review)$('tries').textContent='2. hak · 50 puan'}
+  else{fb($('fb'),'Bu sefer olmadı'+(review?'':', puan yok')+'. Doğru cevap: <b>'+(Q.t==='tap'||Q.t==='multi'?Q.c.join(', '):Q.o[+RI])+'</b>','lost');finish()}}
+ if(Q.t==='tap')$('bs').onclick=function(e){var w=e.target.closest('.w');if(!w||done||w.classList.contains('wrong'))return;sTap();var c=w.textContent.replace(/[.,!?]/g,'');if(Q.c.indexOf(c)>=0)right(w);else wrong(w)};
+ else if(Q.t==='multi'){$('bs').onclick=function(e){var w=e.target.closest('.w');if(!w||done)return;sTap();w.classList.toggle('sel');w.classList.remove('wrong')};
+  $('chk').onclick=function(){if(done)return;var sel=[].filter.call($('bs').querySelectorAll('.w'),function(x){return x.classList.contains('sel')});if(!sel.length){fb($('fb'),'Önce kelimelere dokunarak seçim yap.','info');return}
+   var picked=sel.map(function(x){return x.textContent.replace(/[.,!?]/g,'')}).sort().join('|'),want=Q.c.slice().sort().join('|');
+   if(picked===want)right($('chk'));else{tries++;sNo();var bs=$('bs');bs.classList.remove('shake');void bs.offsetWidth;bs.classList.add('shake');
+    if(tries===1){fb($('fb'),'Bir şansın daha var! Biraz daha dikkatli düşün.'+(Q.hint?'<br><small>İpucu: '+Q.hint+'</small>':''),'no');if(!review)$('tries').textContent='2. hak · 50 puan'}
+    else{fb($('fb'),'Bu sefer olmadı'+(review?'':', puan yok')+'. Doğru cevap: <b>'+Q.c.join(', ')+'</b>','lost');finish()}}}}
+ else $('opts').onclick=function(e){var b=e.target.closest('.opt');if(!b||done||b.disabled)return;sTap();if(b.getAttribute('data-i')===RI)right(b);else wrong(b)};
+ $('again').onclick=function(){sTap();if(done){if(!review)qi--;question(true,team);if(!review)qi++}else{var cd=app.querySelector('.card');cd.classList.remove('fadein');void cd.offsetWidth;cd.classList.add('fadein');scrollTo({top:0,behavior:'smooth'})}};
+ $('next').onclick=function(){if(!done&&!review){skipModal(function(){qi++;advance()});return}advance()};
+ function advance(){sTap();if(qi>=QL.length){finale();return}if(QL[qi].r!==QL[qi-1].r)roundIntro(QL[qi].r);else question()}
+ scrollTo(0,0)}
+function skipModal(yes){var m=document.createElement('div');m.className='modal';m.innerHTML='<div class="card fadein"><h3>Soruyu geçelim mi?</h3><p style="font-size:22px;font-weight:700">Bu soru cevaplanmadı. Geçerseniz grup bu sorudan puan almaz.</p><div class="row"><button class="btn ghost" id="mNo">Vazgeç</button><button class="btn pink" id="mYes">Evet, geç</button></div></div>';document.body.appendChild(m);
+ $('mNo').onclick=function(){m.remove()};$('mYes').onclick=function(){m.remove();yes()}}
+
+/* ============ FİNAL ============ */
+function cup(c){return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 14 h44 v22 a22 22 0 0 1 -44 0Z" fill="'+c+'"/><path d="M28 20 h-12 q0 22 18 22 M72 20 h12 q0 22 -18 22" stroke="'+c+'" stroke-width="6" fill="none"/><rect x="44" y="56" width="12" height="16" fill="'+c+'"/><rect x="30" y="72" width="40" height="12" rx="4" fill="'+c+'"/>'+star(50,32,9,'#fff')+'</svg>'}
+function finale(){drawBoard(-1);sWin();burst(220);setTimeout(function(){burst(160,innerWidth*0.2,innerHeight*0.3);burst(160,innerWidth*0.8,innerHeight*0.3)},600);
+ var idx=TEAMS.map(function(t,i){return i}),mx=Math.max.apply(null,score),winners=idx.filter(function(i){return score[i]===mx});
+ var title=winners.length===G?'Bütün gruplar berabere! Hepiniz kazandınız!':winners.length>1?winners.map(function(i){return esc(TEAMS[i])}).join(' ve ')+' birlikte kazandı!':'Kazanan: '+esc(TEAMS[winners[0]])+'!';
+ var sorted=idx.slice().sort(function(a,b){return score[b]-score[a]}),ranks={},r=1;sorted.forEach(function(t,i){if(i>0&&score[t]<score[sorted[i-1]])r=i+1;ranks[t]=r});
+ var pos=sorted.length>=3?[sorted[1],sorted[0],sorted[2]].concat(sorted.slice(3)):[sorted[0],sorted[1]];
+ app.innerHTML='<div class="card win fadein"><div style="text-align:center">'+cup('#ffc93c').replace('<svg','<svg style="width:120px;height:120px"')+'</div><h1>'+title+'</h1><p>'+(winners.length<G?'Tebrikler! Diğer grupları da harika çabaları için kutluyoruz.':'Harika bir yarışmaydı!')+'</p>'+
+ '<div class="podium">'+pos.map(function(t){var rk=ranks[t],h=rk===1?220:rk===2?160:rk===3?120:90;return '<div class="pod">'+(rk===1?cup('#ffc93c'):rk===2?cup('#c9c3d4'):rk===3?cup('#e0a46b'):'<div style="height:90px"></div>')+'<div class="nm">'+esc(TEAMS[t])+'</div><div class="sc">'+score[t]+' puan</div><div class="bar" style="height:'+h+'px;background:'+TCOL[t]+'">'+rk+'</div></div>'}).join('')+'</div>'+
+ '<div class="pause" style="max-width:900px;margin:22px auto 0">'+TEACH+'<div><b>KAPANIŞ</b><span>Sınıfa sorun: Bugün sizi en çok hangi soru düşündürdü? “Hızlı araba” ile “hızlı koştu” arasındaki farkı kim açıklayabilir?</span></div></div>'+
+ '<div class="row"><button class="btn pink" id="again2">↺ Oyunu yeniden başlat</button></div></div>';
+ $('again2').onclick=function(){resetAll()};scrollTo(0,0)}
+function resetAll(){score=TEAMS.map(function(){return 0});qi=0;intro();scrollTo(0,0)}
+$('reset').onclick=function(){var m=document.createElement('div');m.className='modal';m.innerHTML='<div class="card fadein"><h3>Oyunu sıfırlayalım mı?</h3><p style="font-size:22px;font-weight:700">Bütün puanlar silinir ve oyun en baştan başlar. Grup adları korunur.</p><div class="row"><button class="btn ghost" id="rNo">Vazgeç</button><button class="btn pink" id="rYes">Evet, sıfırla</button></div></div>';document.body.appendChild(m);
+ $('rNo').onclick=function(){m.remove()};$('rYes').onclick=function(){m.remove();resetAll()}};
+intro();
+})();
+</script>
+</body>
+</html>
